@@ -1,0 +1,1135 @@
+{
+  "info": {
+    "name": "Food Delivery App - Supabase API",
+    "description": "Complete API Collection for Food Delivery App with Supabase",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer YOUR_JWT_TOKEN",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/auth/v1/user",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["auth", "v1", "user"]
+            },
+            "description": "Get current authenticated user info"
+          }
+        },
+        {
+          "name": "Sign Up",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newuser@email.com\",\n  \"password\": \"SecurePassword123\"\n}"
+            },
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/auth/v1/signup",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["auth", "v1", "signup"]
+            },
+            "description": "Register new user"
+          }
+        },
+        {
+          "name": "Sign In",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ahmad@email.com\",\n  \"password\": \"your_password\"\n}"
+            },
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/auth/v1/token?grant_type=password",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["auth", "v1", "token"],
+              "query": [
+                {
+                  "key": "grant_type",
+                  "value": "password"
+                }
+              ]
+            },
+            "description": "Login user and get JWT token"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/users",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "users"]
+            },
+            "description": "Get list of all users"
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/users?id=eq.550e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "users"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "eq.550e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Get specific user by ID"
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"550e8400-e29b-41d4-a716-446655440001\",\n  \"email\": \"user@email.com\",\n  \"phone\": \"081234567890\",\n  \"full_name\": \"User Name\",\n  \"avatar_url\": \"https://via.placeholder.com/150\"\n}"
+            },
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/users",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "users"]
+            },
+            "description": "Create new user"
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Updated Name\",\n  \"phone\": \"081234567890\"\n}"
+            },
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/users?id=eq.550e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "users"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "eq.550e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Update user information"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Restaurants",
+      "item": [
+        {
+          "name": "Get All Restaurants",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/restaurants",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "restaurants"]
+            },
+            "description": "Get list of all restaurants"
+          }
+        },
+        {
+          "name": "Get Restaurant by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/restaurants?id=eq.770e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "restaurants"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "eq.770e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Get specific restaurant by ID"
+          }
+        },
+        {
+          "name": "Get Restaurants with Rating Filter",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/restaurants?rating=gte.4.5&order=rating.desc",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "restaurants"],
+              "query": [
+                {
+                  "key": "rating",
+                  "value": "gte.4.5"
+                },
+                {
+                  "key": "order",
+                  "value": "rating.desc"
+                }
+              ]
+            },
+            "description": "Get restaurants with rating >= 4.5, sorted by rating"
+          }
+        },
+        {
+          "name": "Get Restaurants by City",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/restaurants?city=eq.Jakarta",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "restaurants"],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "eq.Jakarta"
+                }
+              ]
+            },
+            "description": "Get restaurants in specific city"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "Get All Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/categories",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "categories"]
+            },
+            "description": "Get all food categories"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Food Items",
+      "item": [
+        {
+          "name": "Get All Food Items",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/food_items",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "food_items"]
+            },
+            "description": "Get list of all food items"
+          }
+        },
+        {
+          "name": "Get Food Items by Restaurant",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/food_items?restaurant_id=eq.770e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "food_items"],
+              "query": [
+                {
+                  "key": "restaurant_id",
+                  "value": "eq.770e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Get food items from specific restaurant"
+          }
+        },
+        {
+          "name": "Get Food Items by Category",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/food_items?category_id=eq.110e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "food_items"],
+              "query": [
+                {
+                  "key": "category_id",
+                  "value": "eq.110e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Get food items in specific category"
+          }
+        },
+        {
+          "name": "Get Popular Food Items",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/food_items?is_popular=eq.true",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "food_items"],
+              "query": [
+                {
+                  "key": "is_popular",
+                  "value": "eq.true"
+                }
+              ]
+            },
+            "description": "Get popular/featured food items"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Addresses",
+      "item": [
+        {
+          "name": "Get User Addresses",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/addresses?user_id=eq.550e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "addresses"],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "eq.550e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Get all addresses for specific user"
+          }
+        },
+        {
+          "name": "Get Primary Address",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/addresses?user_id=eq.550e8400-e29b-41d4-a716-446655440001&is_primary=eq.true",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "addresses"],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "eq.550e8400-e29b-41d4-a716-446655440001"
+                },
+                {
+                  "key": "is_primary",
+                  "value": "eq.true"
+                }
+              ]
+            },
+            "description": "Get primary/default address for user"
+          }
+        },
+        {
+          "name": "Create Address",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"990e8400-e29b-41d4-a716-446655440099\",\n  \"user_id\": \"550e8400-e29b-41d4-a716-446655440001\",\n  \"street\": \"Jl. New Street No. 99\",\n  \"city\": \"Jakarta\",\n  \"province\": \"DKI Jakarta\",\n  \"postal_code\": \"12345\",\n  \"latitude\": -6.1750,\n  \"longitude\": 106.8270,\n  \"is_primary\": false\n}"
+            },
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/addresses",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "addresses"]
+            },
+            "description": "Create new address for user"
+          }
+        },
+        {
+          "name": "Update Address",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"street\": \"Jl. Updated Street\",\n  \"is_primary\": true\n}"
+            },
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/addresses?id=eq.990e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "addresses"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "eq.990e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Update address"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Get User Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/orders?user_id=eq.550e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "orders"],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "eq.550e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Get all orders for specific user"
+          }
+        },
+        {
+          "name": "Get Order by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/orders?id=eq.aa0e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "orders"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "eq.aa0e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Get specific order details"
+          }
+        },
+        {
+          "name": "Get Orders by Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/orders?user_id=eq.550e8400-e29b-41d4-a716-446655440001&status=eq.delivered",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "orders"],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "eq.550e8400-e29b-41d4-a716-446655440001"
+                },
+                {
+                  "key": "status",
+                  "value": "eq.delivered"
+                }
+              ]
+            },
+            "description": "Get orders with specific status (pending, confirmed, preparing, on_the_way, delivered, cancelled)"
+          }
+        },
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"aa0e8400-e29b-41d4-a716-446655440099\",\n  \"order_number\": \"ORD-2024-00099\",\n  \"user_id\": \"550e8400-e29b-41d4-a716-446655440001\",\n  \"restaurant_id\": \"770e8400-e29b-41d4-a716-446655440001\",\n  \"delivery_address_id\": \"990e8400-e29b-41d4-a716-446655440001\",\n  \"status\": \"pending\",\n  \"subtotal\": 100000,\n  \"delivery_fee\": 15000,\n  \"discount_amount\": 0,\n  \"total_amount\": 115000,\n  \"payment_status\": \"pending\",\n  \"payment_method\": \"credit_card\",\n  \"delivery_instructions\": \"Please ring the bell\"\n}"
+            },
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/orders",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "orders"]
+            },
+            "description": "Create new order"
+          }
+        },
+        {
+          "name": "Update Order Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"on_the_way\",\n  \"driver_name\": \"Budi Santoso\",\n  \"driver_phone\": \"081234567890\"\n}"
+            },
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/orders?id=eq.aa0e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "orders"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "eq.aa0e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Update order status and driver info"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Order Items",
+      "item": [
+        {
+          "name": "Get Order Items",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/order_items?order_id=eq.aa0e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "order_items"],
+              "query": [
+                {
+                  "key": "order_id",
+                  "value": "eq.aa0e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Get all items in specific order"
+          }
+        },
+        {
+          "name": "Create Order Item",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"bb0e8400-e29b-41d4-a716-446655440099\",\n  \"order_id\": \"aa0e8400-e29b-41d4-a716-446655440001\",\n  \"food_item_id\": \"880e8400-e29b-41d4-a716-446655440001\",\n  \"quantity\": 2,\n  \"price\": 35000,\n  \"special_instructions\": \"Not too spicy\"\n}"
+            },
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/order_items",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "order_items"]
+            },
+            "description": "Add item to order"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cart Items",
+      "item": [
+        {
+          "name": "Get User Cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/cart_items?user_id=eq.550e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "cart_items"],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "eq.550e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Get all cart items for user"
+          }
+        },
+        {
+          "name": "Get Cart Items by Restaurant",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/cart_items?user_id=eq.550e8400-e29b-41d4-a716-446655440001&restaurant_id=eq.770e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "cart_items"],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "eq.550e8400-e29b-41d4-a716-446655440001"
+                },
+                {
+                  "key": "restaurant_id",
+                  "value": "eq.770e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Get cart items from specific restaurant"
+          }
+        },
+        {
+          "name": "Add to Cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"cc0e8400-e29b-41d4-a716-446655440099\",\n  \"user_id\": \"550e8400-e29b-41d4-a716-446655440001\",\n  \"restaurant_id\": \"770e8400-e29b-41d4-a716-446655440001\",\n  \"food_item_id\": \"880e8400-e29b-41d4-a716-446655440001\",\n  \"quantity\": 2,\n  \"special_instructions\": \"No onions\"\n}"
+            },
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/cart_items",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "cart_items"]
+            },
+            "description": "Add item to cart"
+          }
+        },
+        {
+          "name": "Update Cart Item",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 3\n}"
+            },
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/cart_items?id=eq.cc0e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "cart_items"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "eq.cc0e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Update cart item quantity"
+          }
+        },
+        {
+          "name": "Remove from Cart",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/cart_items?id=eq.cc0e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "cart_items"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "eq.cc0e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Remove item from cart"
+          }
+        },
+        {
+          "name": "Clear Cart",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/cart_items?user_id=eq.550e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "cart_items"],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "eq.550e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Clear entire cart for user"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reviews",
+      "item": [
+        {
+          "name": "Get Food Reviews",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/reviews?food_item_id=eq.880e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "reviews"],
+              "query": [
+                {
+                  "key": "food_item_id",
+                  "value": "eq.880e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Get all reviews for specific food item"
+          }
+        },
+        {
+          "name": "Get User Reviews",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/reviews?user_id=eq.550e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "reviews"],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "eq.550e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Get all reviews by specific user"
+          }
+        },
+        {
+          "name": "Create Review",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"dd0e8400-e29b-41d4-a716-446655440099\",\n  \"food_item_id\": \"880e8400-e29b-41d4-a716-446655440001\",\n  \"user_id\": \"550e8400-e29b-41d4-a716-446655440001\",\n  \"rating\": 5,\n  \"comment\": \"Excellent food! Highly recommended!\"\n}"
+            },
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/reviews",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "reviews"]
+            },
+            "description": "Create new review for food item"
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Settings",
+      "item": [
+        {
+          "name": "Get User Settings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/user_settings?user_id=eq.550e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "user_settings"],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "eq.550e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Get user settings/preferences"
+          }
+        },
+        {
+          "name": "Update User Settings",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "apikey",
+                "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"theme\": \"dark\",\n  \"language\": \"en\",\n  \"notifications_enabled\": true\n}"
+            },
+            "url": {
+              "raw": "https://fyafxomdfsidrrmoblyz.supabase.co/rest/v1/user_settings?user_id=eq.550e8400-e29b-41d4-a716-446655440001",
+              "protocol": "https",
+              "host": ["fyafxomdfsidrrmoblyz", "supabase", "co"],
+              "path": ["rest", "v1", "user_settings"],
+              "query": [
+                {
+                  "key": "user_id",
+                  "value": "eq.550e8400-e29b-41d4-a716-446655440001"
+                }
+              ]
+            },
+            "description": "Update user settings/preferences"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "https://fyafxomdfsidrrmoblyz.supabase.co",
+      "type": "string"
+    },
+    {
+      "key": "API_KEY",
+      "value": "sb_publishable_B2iwbsjAh5OGqJHS5KJjnw_0VCqGxH-",
+      "type": "string"
+    },
+    {
+      "key": "JWT_TOKEN",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

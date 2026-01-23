@@ -1,4 +1,4 @@
-# 🍽️ Supabase Food Ordering API
+# 🍽️ Food Ordering API
 
 Project ini adalah **backend REST API** berbasis **Supabase (PostgreSQL + Auth + Storage)** yang digunakan untuk aplikasi pemesanan makanan. API ini menyediakan autentikasi pengguna, manajemen restoran & menu, pemesanan, rating, serta optimasi performa database.
 
